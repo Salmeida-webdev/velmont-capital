@@ -9,20 +9,24 @@ const modalTitle = document.querySelector("[data-modal-title]");
 const modalCategory = document.querySelector("[data-modal-category]");
 const modalBody = document.querySelector("[data-modal-body]");
 
+/* =========================================
+   ARTICLE DATABASE
+========================================= */
+
 const articles = {
   "global-economy": {
     category: "Macro Strategy · 7 min read",
     title: "Global Economy Outlook",
     body: `
-      <p>Global allocation is entering a phase where patience, liquidity discipline and policy awareness matter more than reactive positioning. For families and institutions, the central question is not only where returns may emerge, but how portfolios can remain resilient across changing rate expectations, currency pressures and slower growth cycles.</p>
+      <p>Global capital markets continue to transition toward a slower, more disciplined cycle of allocation. Liquidity conditions, monetary policy divergence and geopolitical fragmentation are redefining the architecture of institutional investment strategy.</p>
 
-      <h3>Liquidity is strategy</h3>
+      <h3>Macroeconomic discipline</h3>
 
-      <p>When market visibility becomes uneven, liquidity gives decision-makers the ability to act without compromising long-term architecture. Velmont’s fictional framework favors measured exposure, diversified instruments and continuous review of downside scenarios.</p>
+      <p>Periods of uncertainty reward governance, patience and strategic diversification. Institutional resilience depends less on prediction and more on the ability to preserve optionality across cycles.</p>
 
-      <h3>Allocation with discipline</h3>
+      <h3>Global allocation frameworks</h3>
 
-      <p>The strongest portfolios are rarely built on aggressive prediction. They are built on governance, risk limits, rebalancing discipline and a clear understanding of capital purpose across generations.</p>
+      <p>Cross-border diversification, currency exposure management and liquidity mapping remain central to preserving long-term purchasing power.</p>
     `,
   },
 
@@ -30,15 +34,15 @@ const articles = {
     category: "Private Wealth · 6 min read",
     title: "Wealth Strategies & Long-Term Preservation",
     body: `
-      <p>Private wealth strategy begins with clarity. Before allocation, families need to understand liquidity needs, succession priorities, governance, tax sensitivity and long-term objectives. The portfolio should serve the family architecture, not the other way around.</p>
+      <p>Private wealth strategy is increasingly focused on succession architecture, tax efficiency and intergenerational continuity rather than short-term performance alone.</p>
 
-      <h3>Preservation before complexity</h3>
+      <h3>Legacy over speculation</h3>
 
-      <p>High-quality advisory avoids unnecessary complexity. A refined wealth strategy can include global diversification, alternative exposure and private market access, but only when each component has a clear role inside the broader plan.</p>
+      <p>Families with long-term perspective prioritize governance, disciplined allocation and institutional-grade advisory structures.</p>
 
-      <h3>Continuity across generations</h3>
+      <h3>Capital continuity</h3>
 
-      <p>Multi-generational capital requires communication, documentation and disciplined review. The objective is to preserve optionality, values and decision quality over time.</p>
+      <p>Wealth preservation requires clarity, liquidity planning and long-term strategic alignment between generations.</p>
     `,
   },
 
@@ -46,42 +50,22 @@ const articles = {
     category: "Portfolio Strategy · 8 min read",
     title: "Portfolio Analysis & Institutional Allocation",
     body: `
-      <p>Institutional allocation depends on understanding what each asset class contributes to return, volatility, liquidity and risk concentration. A portfolio is not a collection of products; it is a system of exposures.</p>
+      <p>Institutional allocation frameworks depend on risk attribution, liquidity management and long-duration portfolio construction.</p>
 
-      <h3>Attribution creates clarity</h3>
+      <h3>Strategic exposure analysis</h3>
 
-      <p>Performance attribution helps distinguish market beta from manager skill, currency effects, sector concentration and allocation drift. This clarity supports better rebalancing and stronger governance.</p>
+      <p>Portfolio architecture should balance defensive positioning with selective global growth exposure.</p>
 
-      <h3>Risk-aware decision making</h3>
+      <h3>Risk intelligence</h3>
 
-      <p>Scenario analysis, drawdown review and liquidity mapping allow decision-makers to prepare before stress periods instead of reacting after them.</p>
-    `,
-  },
-
-  "market-outlook": {
-    category: "Market Intelligence · 5 min read",
-    title: "Market Outlook",
-    body: `
-      <p>Markets continue to balance earnings resilience, policy uncertainty and shifting capital flows. For long-term investors, the priority is to avoid overreacting to short-term noise while remaining alert to structural changes.</p>
-
-      <h3>Signals over noise</h3>
-
-      <p>Institutional monitoring focuses on liquidity, spreads, earnings quality, credit stress, inflation direction and regional capital rotation.</p>
-    `,
-  },
-
-  "global-investment-report": {
-    category: "Research · 9 min read",
-    title: "Global Investment Report",
-    body: `
-      <p>Global investment strategy requires a broader lens: currencies, rates, political risk, liquidity cycles, private market valuations and capital controls can all affect long-term outcomes.</p>
-
-      <h3>Building global resilience</h3>
-
-      <p>Diversification works best when exposures are intentional. The objective is not to own everything, but to understand how each geography and asset class behaves under different scenarios.</p>
+      <p>Stress testing, macroeconomic scenario modeling and institutional analytics help preserve strategic discipline during volatility cycles.</p>
     `,
   },
 };
+
+/* =========================================
+   LOADER
+========================================= */
 
 function hideLoader() {
   if (!loader) return;
@@ -94,15 +78,19 @@ function hideLoader() {
 }
 
 window.addEventListener("load", () => {
-  setTimeout(hideLoader, 650);
+  setTimeout(hideLoader, 500);
 });
 
-setTimeout(hideLoader, 1500);
+setTimeout(hideLoader, 1600);
+
+/* =========================================
+   HEADER
+========================================= */
 
 function updateHeader() {
   if (!header) return;
 
-  header.classList.toggle("scrolled", window.scrollY > 16);
+  header.classList.toggle("scrolled", window.scrollY > 18);
 }
 
 window.addEventListener("scroll", updateHeader, {
@@ -110,6 +98,10 @@ window.addEventListener("scroll", updateHeader, {
 });
 
 updateHeader();
+
+/* =========================================
+   MOBILE MENU
+========================================= */
 
 if (menuToggle && mobileMenu) {
   menuToggle.addEventListener("click", () => {
@@ -149,6 +141,10 @@ if (menuToggle && mobileMenu) {
   });
 }
 
+/* =========================================
+   REVEAL ANIMATIONS
+========================================= */
+
 const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach((entry) => {
@@ -160,13 +156,17 @@ const revealObserver = new IntersectionObserver(
     });
   },
   {
-    threshold: 0.15,
+    threshold: 0.14,
   },
 );
 
 reveals.forEach((item) => {
   revealObserver.observe(item);
 });
+
+/* =========================================
+   COUNTERS
+========================================= */
 
 const counterObserver = new IntersectionObserver(
   (entries) => {
@@ -177,13 +177,9 @@ const counterObserver = new IntersectionObserver(
 
       const target = Number(el.dataset.counter || 0);
 
-      const suffix = el.textContent.includes("B")
-        ? "B+"
-        : el.textContent.includes("+")
-          ? "+"
-          : "";
+      const suffix = el.dataset.suffix || "";
 
-      const prefix = el.textContent.includes("$") ? "$" : "";
+      const prefix = el.dataset.prefix || "";
 
       let current = 0;
 
@@ -191,7 +187,7 @@ const counterObserver = new IntersectionObserver(
 
       const increment = target / steps;
 
-      const run = () => {
+      const updateCounter = () => {
         current += increment;
 
         if (current >= target) {
@@ -202,10 +198,10 @@ const counterObserver = new IntersectionObserver(
 
         el.textContent = `${prefix}${Math.floor(current)}${suffix}`;
 
-        requestAnimationFrame(run);
+        requestAnimationFrame(updateCounter);
       };
 
-      run();
+      updateCounter();
 
       counterObserver.unobserve(el);
     });
@@ -218,6 +214,10 @@ const counterObserver = new IntersectionObserver(
 counters.forEach((counter) => {
   counterObserver.observe(counter);
 });
+
+/* =========================================
+   ARTICLE MODAL
+========================================= */
 
 function openArticleModal(articleKey) {
   if (!modal || !articles[articleKey]) return;
@@ -267,6 +267,10 @@ document.querySelectorAll("[data-modal-close]").forEach((button) => {
   button.addEventListener("click", closeArticleModal);
 });
 
+/* =========================================
+   CONTACT FORM
+========================================= */
+
 document.querySelectorAll("form[data-contact-form]").forEach((form) => {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -275,9 +279,52 @@ document.querySelectorAll("form[data-contact-form]").forEach((form) => {
 
     if (status) {
       status.textContent =
-        "Thank you. This fictional advisory request has been registered for the portfolio demo.";
+        "Your strategic advisory request has been registered for this fictional portfolio experience.";
     }
 
     form.reset();
   });
 });
+
+/* =========================================
+   PREMIUM HOVER MAGNETIC EFFECT
+========================================= */
+
+document.querySelectorAll(".btn").forEach((button) => {
+  button.addEventListener("mousemove", (event) => {
+    const rect = button.getBoundingClientRect();
+
+    const x = event.clientX - rect.left - rect.width / 2;
+
+    const y = event.clientY - rect.top - rect.height / 2;
+
+    button.style.transform = `
+      translate(${x * 0.03}px, ${y * 0.03}px)
+      translateY(-2px)
+    `;
+  });
+
+  button.addEventListener("mouseleave", () => {
+    button.style.transform = "";
+  });
+});
+
+/* =========================================
+   PARALLAX LIGHT EFFECT
+========================================= */
+
+const hero = document.querySelector(".hero");
+
+if (hero) {
+  window.addEventListener(
+    "scroll",
+    () => {
+      const offset = window.scrollY * 0.18;
+
+      hero.style.backgroundPositionY = `${offset}px`;
+    },
+    {
+      passive: true,
+    },
+  );
+}
